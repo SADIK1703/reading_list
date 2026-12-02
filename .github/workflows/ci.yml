@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze
+      - name: Generated code is up to date
+        run: |
+          (cd apps/showcase_web && dart run build_runner build --delete-conflicting-outputs)
+          git diff --exit-code -- '*.g.dart'
+      # `flutter test` is not workspace-aware; run it in each member that has tests.
+      - run: |
+          for d in apps/* packages/* labs/*; do
+            if [ -d "$d/test" ]; then (cd "$d" && flutter test); fi
+          done

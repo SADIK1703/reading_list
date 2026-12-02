@@ -79,7 +79,7 @@ Simulated latency/failures for loading/error demos are **client-side** (Dio inte
 ### Phase 0 — Repo foundation (≈ 2–3 days)
 - [x] **P0.1** Monorepo skeleton: pub workspace root, folder layout from `CLAUDE.md`, `.gitignore`, `.editorconfig`, LICENSE, README stub.
 - [x] **P0.2** Create packages (`core`, `design_system`, `reading_app`, `native_bridge`) and apps (`mobile` with android+ios, `showcase_web` with web). Everything compiles, `ReadingApp` renders a placeholder.
-- [ ] **P0.3** CI workflow: format, analyze, test for the workspace.
+- [x] **P0.3** CI workflow: format, analyze, test for the workspace.
 - [ ] **P0.4** Choose strict lint set; ADR-0001 (state management: Riverpod) and ADR-0002 (monorepo structure). *Lint set done, ADR drafts exist; the "why" sections are for the owner to write.*
 - **Done when:** `flutter analyze` and `flutter test` are green locally and in CI.
 
