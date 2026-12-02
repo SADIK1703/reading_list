@@ -6,3 +6,4 @@ workspace:
   - packages/core
   - packages/native_bridge
   - packages/design_system
+  - packages/reading_app
