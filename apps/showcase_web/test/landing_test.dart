@@ -73,6 +73,14 @@ void main() {
     expect(opener.opened, [Profile.github]);
   });
 
+  testWidgets('Reading List links to its source code', (tester) async {
+    final opener = FakeLinkOpener();
+    await pumpAt(tester, 1280, height: tallPage, opener: opener);
+    await tester.tap(find.text('Source code'));
+    await tester.pump();
+    expect(opener.opened, ['https://github.com/SADIK1703/reading_list']);
+  });
+
   testWidgets('scrolling updates the active section', (tester) async {
     await pumpAt(tester, 1280);
     final container = ProviderScope.containerOf(

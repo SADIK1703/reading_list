@@ -48,6 +48,7 @@ abstract final class Ui {
   static const emailLabel = Localized('E-posta', 'Email');
   static const googlePlay = Localized('Google Play', 'Google Play');
   static const appStore = Localized('App Store', 'App Store');
+  static const sourceCode = Localized('Kaynak kodu', 'Source code');
 
   static const footerLine = Localized(
     'Birlikte bir şeyler üretelim.',
@@ -337,6 +338,9 @@ const projects = [
           'next to its own source.',
     ),
     tech: ['Flutter', 'Riverpod', 'Drift', '.NET'],
+    links: [
+      SiteLink(Ui.sourceCode, 'https://github.com/SADIK1703/reading_list'),
+    ],
   ),
   Project(
     name: 'Voco',
