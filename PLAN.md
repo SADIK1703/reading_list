@@ -150,7 +150,7 @@ Simulated latency/failures for loading/error demos are **client-side** (Dio inte
 - [ ] **P8.4** Narrow layout: app full-screen, panel as a bottom sheet.
 - [ ] **P8.5** "Native" section: GIF/video of share-to-save, widget, biometrics (these cannot run in the web embed).
 - [ ] **P8.6** Performance: deferred loading, size budget, try the wasm build; record numbers in `docs/performance.md`.
-- [ ] **P8.7** Deploy via CI to Cloudflare Pages or GitHub Pages.
+- [x] **P8.7** Deploy via CI to Cloudflare Pages or GitHub Pages. *GitHub Pages: `.github/workflows/deploy-pages.yml` publishes `apps/showcase_web` to `https://sadik1703.github.io/reading_list/` after `ci` is green on `main`.*
 - **Done when:** a public URL works on phone and desktop.
 
 ### Phase 9 — Release & documentation (≈ 3 days)
