@@ -144,7 +144,7 @@ Simulated latency/failures for loading/error demos are **client-side** (Dio inte
 - [ ] **P7.4** In-app "How it's built" bottom sheet (visible when showcase mode is on in Settings), fed by the same manifest and snippets.
 
 ### Phase 8 — Web showcase (≈ 1 week)
-- [ ] **P8.1** Landing: hero, about, skills, projects, timeline (content from `data/`), responsive, theme toggle. *Done with content in `apps/showcase_web/lib/content/content.dart` (TR + EN); moving it to `data/` is part of P1/P7.*
+- [x] **P8.1** Landing: hero, about, skills, projects, timeline (content from `data/`), responsive, theme toggle. *Done with content in `apps/showcase_web/lib/content/content.dart` (TR + EN); moving it to `data/` is part of P1/P7.*
 - [ ] **P8.2** Phone frame embedding `ReadingApp` with in-memory/seed repositories and web `PlatformCapabilities`.
 - [ ] **P8.3** Code panel: screen summary, tags, syntax-highlighted snippets, GitHub links; driven by the route stream.
 - [ ] **P8.4** Narrow layout: app full-screen, panel as a bottom sheet.
