@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design comparison</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1b1b1d; color: #eee; font: 14px/1.4 system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 2; display: flex; gap: 20px; flex-wrap: wrap;
+             align-items: center; padding: 10px 16px; background: #111; border-bottom: 1px solid #333; }
+    header strong { margin-right: 8px; }
+    .group { display: flex; gap: 4px; align-items: center; }
+    .group span { color: #999; margin-right: 6px; }
+    button { font: inherit; color: #eee; background: #2a2a2d; border: 1px solid #444; padding: 5px 12px;
+             border-radius: 6px; cursor: pointer; }
+    button.on { background: #fff; color: #111; border-color: #fff; }
+    #grid { display: grid; gap: 14px; padding: 14px; }
+    .cell h2 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; }
+    .cell a { color: #8ab4ff; text-decoration: none; font-weight: 400; }
+    .frame { position: relative; overflow: hidden; border: 1px solid #333; background: #fff; }
+    iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 1000px; border: 0;
+             transform-origin: top left; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Designs</strong>
+    <div class="group" id="theme"><span>Theme</span></div>
+    <div class="group" id="lang"><span>Language</span></div>
+    <div class="group" id="cols"><span>Columns</span></div>
+    <div class="group" id="shown"><span>Show</span></div>
+  </header>
+  <div id="grid"></div>
+  <script>
+    const designs = [['brutal', 'Brutal'], ['quiet', 'Quiet'], ['bento', 'Bento'], ['terminal', 'Terminal'],
+      ['quietBento', 'Quiet+Bento'], ['quietTerminal', 'Quiet+Terminal'], ['terminalSans', 'Terminal+Sans'], ['mix', 'Mix']];
+    // Each pane is a full Flutter app, so only two are loaded by default.
+    const state = { theme: 'light', lang: 'tr', cols: 2, shown: ['quietTerminal', 'mix'] };
+    const options = {
+      theme: [['light', 'Light'], ['dark', 'Dark']],
+      lang: [['tr', 'TR'], ['en', 'EN']],
+      cols: [[2, '2'], [1, '1']],
+    };
+
+    function controls() {
+      const shown = document.getElementById('shown');
+      shown.querySelectorAll('button').forEach(b => b.remove());
+      for (const [id, label] of designs) {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.className = state.shown.includes(id) ? 'on' : '';
+        b.onclick = () => {
+          state.shown = state.shown.includes(id)
+            ? state.shown.filter(x => x !== id)
+            : [...state.shown, id];
+          controls(); render();
+        };
+        shown.appendChild(b);
+      }
+      for (const [key, items] of Object.entries(options)) {
+        const box = document.getElementById(key);
+        box.querySelectorAll('button').forEach(b => b.remove());
+        for (const [value, label] of items) {
+          const b = document.createElement('button');
+          b.textContent = label;
+          b.className = String(state[key]) === String(value) ? 'on' : '';
+          b.onclick = () => { state[key] = value; controls(); render(); };
+          box.appendChild(b);
+        }
+      }
+    }
+
+    function render() {
+      const grid = document.getElementById('grid');
+      grid.style.gridTemplateColumns = `repeat(${state.cols}, 1fr)`;
+      grid.innerHTML = '';
+      const width = (window.innerWidth - 14 * (state.cols + 1)) / state.cols;
+      const scale = width / 1440;
+      for (const [id, label] of designs.filter(d => state.shown.includes(d[0]))) {
+        const url = `./?design=${id}&theme=${state.theme}&lang=${state.lang}`;
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.innerHTML = `<h2>${label}<a href="${url}" target="_blank">open full ↗</a></h2>
+          <div class="frame" style="height:${1000 * scale}px">
+            <iframe src="${url}" style="transform:scale(${scale})"></iframe></div>`;
+        grid.appendChild(cell);
+      }
+    }
+
+    window.addEventListener('resize', render);
+    controls();
+    render();
+  </script>
+</body>
+</html>

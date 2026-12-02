@@ -3,9 +3,10 @@ publish_to: none
 environment:
   sdk: ^3.14.0
 workspace:
-  - apps/showcase_web
   - apps/mobile
+  - apps/showcase_web
   - packages/core
-  - packages/native_bridge
   - packages/design_system
+  - packages/native_bridge
   - packages/reading_app
+  - labs/design_lab
