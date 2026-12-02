@@ -1,0 +1,7 @@
+name: reading_list_workspace
+publish_to: none
+environment:
+  sdk: ^3.14.0
+workspace:
+  - packages/core
+  - packages/native_bridge
