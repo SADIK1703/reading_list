@@ -1,0 +1,35 @@
+name: showcase_web
+description: "Shell app for the Reading List product."
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  design_system: ^0.0.1
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  material_ui: ^1.11.1
+  reading_app: ^0.0.1
+  riverpod_annotation: ^4.0.8
+  scrollable_positioned_list: ^0.3.8
+  url_launcher: ^6.3.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  riverpod_generator: ^4.0.10
+  build_runner: ^2.17.1
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Bricolage
+      fonts:
+        - asset: assets/fonts/Bricolage.ttf
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist.ttf
+    - family: GeistMono
+      fonts:
+        - asset: assets/fonts/GeistMono.ttf

@@ -1,0 +1,9 @@
+analyzer:
+  exclude:
+    - build/**
+    - web/**
+include: ../../analysis_options.yaml
+
+# Needs a ProviderScope at the root and checks provider usage.
+plugins:
+  riverpod_lint: ^3.2.0
