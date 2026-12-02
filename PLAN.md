@@ -215,7 +215,7 @@ Rules: every `regions` id must exist in code and every marker must be referenced
 - [x] Do you have a Mac for iOS work (P5.5)? Yes (macOS, Xcode installed)
 - [ ] Native language preference for custom native code (Kotlin / Swift)
 - [ ] License (default: MIT, applied) and custom domain
-- [ ] Public GitHub URL of this repo (the landing's "Reading List" project has no source link yet)
+- [x] Public GitHub URL of this repo: https://github.com/SADIK1703/reading_list (the landing's "Reading List" project has no source link yet)
 
 ## 10. Working with Claude Code
 

@@ -2,6 +2,8 @@
 
 Flutter portfolio monorepo: an offline-first reading list app, a web showcase that embeds it next to its own code, and a small .NET API.
 
+**Live:** https://sadik1703.github.io/reading_list/ (the landing page; the embedded app comes in a later phase)
+
 ```
 apps/mobile         Android + iOS shell
 apps/showcase_web   landing + phone frame + code panel
