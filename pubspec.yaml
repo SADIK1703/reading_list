@@ -5,3 +5,4 @@ environment:
 workspace:
   - packages/core
   - packages/native_bridge
+  - packages/design_system
